@@ -105,15 +105,17 @@ export default function HeroSection({ onStart }: HeroSectionProps) {
 
         {/* Start button */}
         <motion.div variants={item}>
-          <button
+          <button 
             onClick={() => {
+              if(document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {})
+              }
               onStart();
               setTimeout(() => {
                 document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" });
               }, 300);
             }}
-            className="group inline-flex items-center gap-3 px-10 py-4 rounded-full text-sm tracking-widest uppercase font-medium transition-all duration-300"
-            style={{
+            className="group inline-flex items-center gap-3 px-10 py-4 rounded-full text-sm tracking-widest uppercase font-medium transition-all duration-300 cursor-pointer"            style={{
               backgroundColor: "var(--color-gold)",
               color: "var(--color-navy)",
             }}
